@@ -45,6 +45,7 @@ function toFormValues(variant: Variant | null, retailPriceOverride?: number): Va
     minStock: variant.minStock ?? undefined,
     weightKg: variant.weightKg ? Number(variant.weightKg) : undefined,
     maxStackUnits: variant.maxStackUnits ?? 1,
+    unitsPerCarton: variant.unitsPerCarton ?? undefined,
     dimensionsCm: variant.dimensionsCm ?? "",
     description: variant.description ?? "",
     costPriceUSD: variant.costPriceUSD ? Number(variant.costPriceUSD) : undefined,
@@ -99,6 +100,7 @@ export function VariantFormDialog({
           minStock: values.minStock ?? null,
           weightKg: values.weightKg ?? null,
           maxStackUnits: values.maxStackUnits ?? 1,
+          unitsPerCarton: values.unitsPerCarton ?? null,
           dimensionsCm: values.dimensionsCm || null,
           description: values.description?.trim() || null,
           ...(retailPriceOverride !== undefined && { retailPrice: values.retailPrice }),
@@ -114,6 +116,7 @@ export function VariantFormDialog({
           minStock: values.minStock,
           weightKg: values.weightKg,
           maxStackUnits: values.maxStackUnits ?? 1,
+          unitsPerCarton: values.unitsPerCarton,
           dimensionsCm: values.dimensionsCm || undefined,
           description: values.description?.trim() || undefined,
           ...(canSeePricing && values.wholesalePrice !== undefined && { wholesalePrice: values.wholesalePrice }),
@@ -245,6 +248,8 @@ export function VariantFormDialog({
             />
 
             <FormField control={form.control} name="maxStackUnits" render={({ field }) => <FormItem><FormLabel>Máximo de unidades por pila (incluye la base)</FormLabel><FormControl><Input type="number" min={1} max={1000} step={1} {...field} value={field.value ?? 1} /></FormControl><p className="text-xs text-muted-foreground">1 = no apilable. Dimensiones del empaque por unidad: largo × ancho × alto.</p><FormMessage /></FormItem>} />
+
+            <FormField control={form.control} name="unitsPerCarton" render={({ field }) => <FormItem><FormLabel>Unidades por caja master</FormLabel><FormControl><Input type="number" min={1} step={1} placeholder="Opcional" {...field} value={field.value ?? ""} /></FormControl><p className="text-xs text-muted-foreground">Cuántas unidades trae el cartón del proveedor. Es el factor del GTIN-14.</p><FormMessage /></FormItem>} />
 
             {canSeePricing ? (
               <section className="space-y-3 rounded-md border p-3">

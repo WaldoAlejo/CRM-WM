@@ -31,6 +31,7 @@ interface CreateVariantInput {
   minStock?: number;
   weightKg?: number;
   maxStackUnits?: number;
+  unitsPerCarton?: number;
   dimensionsCm?: string;
   description?: string;
   costPriceUSD?: number;
@@ -75,6 +76,7 @@ interface UpdateVariantInput {
   minStock?: number | null;
   weightKg?: number | null;
   maxStackUnits?: number;
+  unitsPerCarton?: number | null;
   dimensionsCm?: string | null;
   description?: string | null;
   costPriceUSD?: number | null;

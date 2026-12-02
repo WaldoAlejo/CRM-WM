@@ -193,3 +193,26 @@ describe("Código de Kestore de la variante", () => {
     expect(res.body.kestoreCode).toBeNull();
   });
 });
+
+describe("Unidades por caja master de la variante", () => {
+  it("guarda unitsPerCarton al crear, lo cambia, lo quita con null y rechaza 0", async () => {
+    const { token } = await createTestUser("ADMIN");
+    const { category } = await createCategoryFixture();
+    const product = await createProductFixture({ categoryId: category.id });
+    const auth = { Authorization: `Bearer ${token}` };
+
+    const created = await request(app).post(`/api/products/${product.id}/variants`).set(auth).send({ attributes: { color: "Negro" }, unitsPerCarton: 6 });
+    expect(created.status).toBe(201);
+    expect(created.body.unitsPerCarton).toBe(6);
+
+    const updated = await request(app).patch(`/api/variants/${created.body.id}`).set(auth).send({ unitsPerCarton: 4 });
+    expect(updated.status).toBe(200);
+    expect(updated.body.unitsPerCarton).toBe(4);
+
+    const cleared = await request(app).patch(`/api/variants/${created.body.id}`).set(auth).send({ unitsPerCarton: null });
+    expect(cleared.body.unitsPerCarton).toBeNull();
+
+    const invalid = await request(app).patch(`/api/variants/${created.body.id}`).set(auth).send({ unitsPerCarton: 0 });
+    expect(invalid.status).toBe(400);
+  });
+});

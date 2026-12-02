@@ -470,6 +470,9 @@ model ProductVariant {
   // para calcular CBM al cotizar o planear un contenedor nuevo.
   weightKg     Decimal? @db.Decimal(10, 3) // Kilos, con 3 decimales para artículos livianos.
   maxStackUnits Int @default(1) // Incluye la base; 1 = no apilable.
+  // Unidades que trae el cartón master (factor del GTIN-14 de GS1). Opcional:
+  // cada ingreso guarda además su propio empaque en InventoryMovement.packaging.
+  unitsPerCarton Int?
   dimensionsCm String? // Ej: "20x15x10" (largo x ancho x alto en cm).
 
   // --- Stock ---

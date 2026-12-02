@@ -84,6 +84,7 @@ export interface Variant {
   label: string | null;
   weightKg: string | null;
   maxStackUnits?: number;
+  unitsPerCarton?: number | null;
   dimensionsCm: string | null;
   description?: string | null;
   stock: number;

@@ -11,6 +11,7 @@ interface VariantWritePayload {
   minStock?: number | null;
   weightKg?: number | null;
   maxStackUnits?: number;
+  unitsPerCarton?: number | null;
   dimensionsCm?: string | null;
   costPriceUSD?: number | null;
   wholesalePrice?: number | null;
